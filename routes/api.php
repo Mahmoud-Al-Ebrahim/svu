@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\V1\Manage\AccountRequestController;
 use App\Http\Controllers\Api\V1\Manage\ClassAssignmentController;
 use App\Http\Controllers\Api\V1\Manage\ReviewController;
 use App\Http\Controllers\Api\V1\SessionController;
+use App\Http\Controllers\Api\V1\StudentController;
 use App\Http\Controllers\Api\V1\UploadController;
 use Illuminate\Support\Facades\Route;
 
@@ -80,6 +81,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Feature 6: send e-mail.
     Route::get('emails', [EmailController::class, 'index']);
     Route::get('classes/{class}/recipients', [EmailController::class, 'recipients']);
+    Route::get('classes/{class}/students', [StudentController::class, 'index']);
     Route::post('emails', [EmailController::class, 'store'])->middleware('throttle:emails');
 
     // Program manager / admin: finance report and exam approvals.
