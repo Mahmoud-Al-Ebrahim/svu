@@ -50,6 +50,19 @@ class SignUpTest extends TestCase
         ];
     }
 
+    public function test_a_course_offered_in_several_programs_gives_one_demo_class(): void
+    {
+        // ADB is also offered in a second program (as on the live site, where it is in every program).
+        Program::create(['code' => 'ITE', 'name_ar' => 'هندسة', 'name_en' => 'ISE']);
+        $course = Course::create(['program_code' => 'ITE', 'code' => 'ADB', 'name_ar' => 'ADB', 'name_en' => 'ADB']);
+        CourseOffering::create(['course_id' => $course->id, 'term_code' => 'F26']);
+
+        $this->postJson('/api/v1/account-requests', $this->form())->assertCreated();
+
+        $classes = CourseClass::where('tutor_id', User::where('username', 't_reem')->value('id'))->with('offering.course')->get();
+        $this->assertSame(['BIT ADB', 'BIT WAP'], $classes->map(fn ($c) => $c->offering->course->program_code.' '.$c->offering->course->code)->sort()->values()->all());
+    }
+
     public function test_sign_up_creates_a_signed_in_tutor_with_private_demo_classes(): void
     {
         $this->getJson('/api/v1/signup-mode')->assertJsonPath('instant', true);

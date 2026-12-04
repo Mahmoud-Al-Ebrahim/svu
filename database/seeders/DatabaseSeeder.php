@@ -87,6 +87,9 @@ class DatabaseSeeder extends Seeder
             'ae' => ['ITE', 'AE', 'الذكاء الصنعي', 'Artificial Intelligence', 'F26', 160, ['C1' => [46, $samer]]],
             'an' => ['ITE', 'AN', 'شبكات متقدمة', 'Advanced Networking', 'F26', 280, ['C1' => [31, $samer], 'C2' => [28, $samer]]],
             'rm' => ['MWS', 'RM', 'مناهج البحث العلمي', 'Research Methods', 'F26', 340, ['C1' => [22, $samer]]],
+            // Advanced Databases is offered in every program.
+            'adb_ite' => ['ITE', 'ADB', 'قواعد المعطيات المتقدمة', 'Advanced Databases', 'F26', 205, ['C1' => [30, $samer]]],
+            'adb_mws' => ['MWS', 'ADB', 'قواعد المعطيات المتقدمة', 'Advanced Databases', 'F26', 205, ['C1' => [26, $samer]]],
             'db1' => ['BIT', 'DB1', 'قواعد المعطيات 1', 'Databases 1', 'S26', 205, ['C1' => [48, $samer], 'C2' => [45, $samer]]],
         ];
         $offering = [];

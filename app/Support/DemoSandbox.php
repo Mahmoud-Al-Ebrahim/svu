@@ -44,6 +44,9 @@ class DemoSandbox
         $classes = CourseOffering::where('term_code', $term)
             ->whereHas('course', fn ($q) => $q->whereIn('code', $codes))
             ->with('course')->get()
+            // A course offered in several programs (ADB is in all of them) gives one class, in its first program.
+            ->sortBy('course_id')
+            ->unique(fn (CourseOffering $o) => $o->course->code)
             ->sortBy(fn (CourseOffering $o) => array_search($o->course->code, $codes, true))
             ->values()
             ->map(function (CourseOffering $offering) use ($tutor) {
